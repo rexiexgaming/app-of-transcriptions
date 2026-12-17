@@ -68,9 +68,13 @@ jobs:
       
 
       # 6. Install dependencies
+      
       - name: Install dependencies
         working-directory: ${{ env.PROJECT_DIR }}
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund
+          npm install --save-dev babel-preset-expo
+
 
       # 7. Generate Android project
       - name: Generate Android project
